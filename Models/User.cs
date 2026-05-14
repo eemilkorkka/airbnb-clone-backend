@@ -1,0 +1,40 @@
+﻿using Airbnb.Validations;
+using System.ComponentModel.DataAnnotations;
+
+namespace Airbnb.Models
+{
+    public static class UserConstants
+    {
+        public const string DefaultPfpUrl = "https://xqxyulynlgcdioxdrwec.supabase.co/storage/v1/object/public/Airbnb/default.jpg";
+    }
+
+    public class User
+    {
+        [Required]
+        [NonEmptyGuid]
+        public Guid Id { get; set; }
+
+        [Required]
+        [EmailAddress]
+        public string Email { get; set; } = string.Empty;
+
+        [Required]
+        public string FirstName { get; set; } = string.Empty;
+
+        [Required]
+        public string LastName { get; set; } = string.Empty;
+
+        public string Image { get; set; } = UserConstants.DefaultPfpUrl;
+
+        public string? AboutMe { get; set; } = string.Empty;
+
+        public OptionalUserInfo OptionalUserInfo { get; set; }
+        public List<Listing> Listings { get; set; } = new ();
+
+        [Required]
+        [ValidDateOfBirth]
+        public DateTime DateOfBirth { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
+        public DateTime? UpdatedAt { get; set; }
+    }
+}

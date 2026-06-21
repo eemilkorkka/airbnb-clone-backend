@@ -1,1 +1,13 @@
-﻿
+﻿POST http://localhost:5104/locations
+Content-Type: application/json
+Authorization: Bearer eyJhbGciOiJFUzI1NiIsImtpZCI6ImQ2NzViMDM4LTg1MGYtNGY4OS04NjIyLTY4NzE4MWIzYmUxOCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3hxeHl1bHlubGdjZGlveGRyd2VjLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJjYWJhM2NiYS0xNjA1LTQxMGMtODU3OC0wZGMzZGUxNmEzMDEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzc4Nzk3NzYwLCJpYXQiOjE3Nzg3OTQxNjAsImVtYWlsIjoiZWVtaWwua29ya2thQGdtYWlsLmNvbSIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWwiOiJlZW1pbC5rb3Jra2FAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImhhc19vbmJvYXJkZWQiOnRydWUsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwic3ViIjoiY2FiYTNjYmEtMTYwNS00MTBjLTg1NzgtMGRjM2RlMTZhMzAxIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib3RwIiwidGltZXN0YW1wIjoxNzc4NzUzMTQzfV0sInNlc3Npb25faWQiOiJkYmNiNzExYS02MjhhLTQ1MDUtOTU0Yy0wN2I5NGExYWJiZGYiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.2HIB29n9Aj6_2gljyDrzNaYYzkdKoLlD7NdvAgAJ7JVOOFBrCsMMTCbqY467ZMsBMMltLuT_efwBmrNlMzP-Yw
+
+{
+    "Id": "55c3df17-8d3d-4ca4-b872-65fb6c1da180",
+    "listingId": "f7e2ba02-4a7b-40dc-802b-7a5175c3e1cb",
+    "country": "United States",
+    "address": "Riverdale Ale",
+    "city": "New York City",
+    "longitude": "60.8679",
+    "latitude": "26.7042"
+}

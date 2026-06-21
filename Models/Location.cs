@@ -1,13 +1,12 @@
 ﻿using Airbnb.Validations;
 using System.ComponentModel.DataAnnotations;
+using System.Text.Json.Serialization;
 
 namespace Airbnb.Models
 {
     public class Location
     {
-        [Required]
-        [NonEmptyGuid]
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
         [NonEmptyGuid]
@@ -28,6 +27,7 @@ namespace Airbnb.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime? UpdatedAt { get; set; }
 
-        public Listing Listing { get; set; }
+        [JsonIgnore]
+        public Listing? Listing { get; set; }
     }
 }

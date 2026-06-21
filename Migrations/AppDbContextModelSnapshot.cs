@@ -28,6 +28,9 @@ namespace Airbnb.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.PrimitiveCollection<int[]>("Amenities")
+                        .HasColumnType("integer[]");
+
                     b.Property<int?>("Bathrooms")
                         .HasColumnType("integer");
 
@@ -36,6 +39,9 @@ namespace Airbnb.Migrations
 
                     b.Property<DateTime>("CreatedAt")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Description")
+                        .HasColumnType("text");
 
                     b.Property<int?>("Guests")
                         .HasColumnType("integer");
@@ -46,20 +52,24 @@ namespace Airbnb.Migrations
                     b.Property<int?>("Structure")
                         .HasColumnType("integer");
 
+                    b.Property<string>("Title")
+                        .HasColumnType("text");
+
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<Guid>("UserId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("UserId1")
-                        .HasColumnType("uuid");
+                    b.Property<decimal?>("priceWeekday")
+                        .HasColumnType("numeric");
+
+                    b.Property<decimal?>("priceWeekend")
+                        .HasColumnType("numeric");
 
                     b.HasKey("Id");
 
                     b.HasIndex("UserId");
-
-                    b.HasIndex("UserId1");
 
                     b.ToTable("listings", "public");
                 });
@@ -91,9 +101,6 @@ namespace Airbnb.Migrations
                     b.Property<Guid>("ListingId")
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("ListingId1")
-                        .HasColumnType("uuid");
-
                     b.Property<double>("Longitude")
                         .HasColumnType("double precision");
 
@@ -104,8 +111,6 @@ namespace Airbnb.Migrations
 
                     b.HasIndex("ListingId")
                         .IsUnique();
-
-                    b.HasIndex("ListingId1");
 
                     b.ToTable("locations", "public");
                 });
@@ -180,6 +185,35 @@ namespace Airbnb.Migrations
                     b.ToTable("optional_user_info", "public");
                 });
 
+            modelBuilder.Entity("Airbnb.Models.Photo", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<bool>("IsCover")
+                        .HasColumnType("boolean");
+
+                    b.Property<Guid>("ListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<string>("Url")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ListingId");
+
+                    b.ToTable("photos", "public");
+                });
+
             modelBuilder.Entity("Airbnb.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -197,19 +231,23 @@ namespace Airbnb.Migrations
 
                     b.Property<string>("Email")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(256)
+                        .HasColumnType("character varying(256)");
 
                     b.Property<string>("FirstName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<string>("Image")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(2048)
+                        .HasColumnType("character varying(2048)");
 
                     b.Property<string>("LastName")
                         .IsRequired()
-                        .HasColumnType("text");
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
 
                     b.Property<DateTime?>("UpdatedAt")
                         .HasColumnType("timestamp without time zone");
@@ -221,15 +259,9 @@ namespace Airbnb.Migrations
 
             modelBuilder.Entity("Airbnb.Models.Listing", b =>
                 {
-                    b.HasOne("Airbnb.Models.User", null)
+                    b.HasOne("Airbnb.Models.User", "User")
                         .WithMany("Listings")
                         .HasForeignKey("UserId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Airbnb.Models.User", "User")
-                        .WithMany()
-                        .HasForeignKey("UserId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -238,15 +270,9 @@ namespace Airbnb.Migrations
 
             modelBuilder.Entity("Airbnb.Models.Location", b =>
                 {
-                    b.HasOne("Airbnb.Models.Listing", null)
+                    b.HasOne("Airbnb.Models.Listing", "Listing")
                         .WithOne("Location")
                         .HasForeignKey("Airbnb.Models.Location", "ListingId")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
-
-                    b.HasOne("Airbnb.Models.Listing", "Listing")
-                        .WithMany()
-                        .HasForeignKey("ListingId1")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -262,17 +288,29 @@ namespace Airbnb.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Airbnb.Models.Photo", b =>
+                {
+                    b.HasOne("Airbnb.Models.Listing", "Listing")
+                        .WithMany("Photos")
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
+                });
+
             modelBuilder.Entity("Airbnb.Models.Listing", b =>
                 {
                     b.Navigation("Location");
+
+                    b.Navigation("Photos");
                 });
 
             modelBuilder.Entity("Airbnb.Models.User", b =>
                 {
                     b.Navigation("Listings");
 
-                    b.Navigation("OptionalUserInfo")
-                        .IsRequired();
+                    b.Navigation("OptionalUserInfo");
                 });
 #pragma warning restore 612, 618
         }

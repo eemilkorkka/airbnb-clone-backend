@@ -12,7 +12,7 @@ namespace Airbnb.Data.Configurations
 
             builder.HasKey(u => u.Id);
 
-            builder.HasOne<User>()
+            builder.HasOne(l => l.User) 
                 .WithMany(u => u.Listings)
                 .HasForeignKey(l => l.UserId)
                 .OnDelete(DeleteBehavior.Cascade);

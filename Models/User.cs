@@ -16,20 +16,24 @@ namespace Airbnb.Models
 
         [Required]
         [EmailAddress]
+        [MaxLength(256)]
         public string Email { get; set; } = string.Empty;
 
         [Required]
+        [MaxLength(100)]
         public string FirstName { get; set; } = string.Empty;
 
         [Required]
+        [MaxLength(100)]
         public string LastName { get; set; } = string.Empty;
 
+        [MaxLength(2048)]
         public string Image { get; set; } = UserConstants.DefaultPfpUrl;
 
-        public string? AboutMe { get; set; } = string.Empty;
+        public string? AboutMe { get; set; } 
 
-        public OptionalUserInfo OptionalUserInfo { get; set; }
-        public List<Listing> Listings { get; set; } = new ();
+        public OptionalUserInfo? OptionalUserInfo { get; set; }
+        public List<Listing> Listings { get; set; } = new();
 
         [Required]
         [ValidDateOfBirth]

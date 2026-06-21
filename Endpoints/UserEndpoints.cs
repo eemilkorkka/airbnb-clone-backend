@@ -19,13 +19,16 @@ namespace Airbnb.Endpoints
 
             users.MapPost("/", CreateUser)
                 .WithParameterValidation()
-                .RequireAuthorization();
+                .RequireAuthorization()
+                .RequireRateLimiting("fixed");
 
             users.MapPatch("{userId}", EditUser)
-                .RequireAuthorization();
+                .RequireAuthorization()
+                .RequireRateLimiting("fixed");
 
             users.MapPatch("{userId}/optional-user-info", AddOptionalInfo)
-                .RequireAuthorization();
+                .RequireAuthorization()
+                .RequireRateLimiting("fixed");
         }
 
         static async Task<Results<Ok<UserResponseDto>, NotFound>> GetUserByEmail(string email, AppDbContext db)
@@ -42,7 +45,7 @@ namespace Airbnb.Endpoints
             return TypedResults.NotFound();
         }
 
-        static async Task<Results<Created<User>, BadRequest>> CreateUser(User user, AppDbContext db)
+        static async Task<Created<User>> CreateUser(User user, AppDbContext db)
         {
             user.DateOfBirth = user.DateOfBirth.ToUniversalTime();
             db.Users.Add(user);

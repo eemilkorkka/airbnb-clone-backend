@@ -15,6 +15,7 @@ namespace Airbnb.Data
         public DbSet<OptionalUserInfo> OptionalUserInfo { get; set; }
         public DbSet<Listing> Listings { get; set; }
         public DbSet<Location> Locations { get; set; }
+        public DbSet<Photo> Photos { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -22,6 +23,7 @@ namespace Airbnb.Data
             new OptionalUserInfoEntityTypeConfiguration().Configure(modelBuilder.Entity<OptionalUserInfo>());
             new ListingEntityTypeConfiguration().Configure(modelBuilder.Entity<Listing>());
             new LocationEntityTypeConfiguration().Configure(modelBuilder.Entity<Location>());
+            new PhotoEntityTypeConfiguration().Configure(modelBuilder.Entity<Photo>());
         }
     }
 }

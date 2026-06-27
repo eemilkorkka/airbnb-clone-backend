@@ -9,10 +9,10 @@ namespace Airbnb.Models
     public class OptionalUserInfo
     {
         [Required]
-        public Guid Id { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
-        public Guid UserId { get; set; }
+        public Guid UserId { get; set; } = Guid.NewGuid();
 
         [MaxLength(40)]
         public string? School { get; set; }

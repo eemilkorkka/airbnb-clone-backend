@@ -25,6 +25,7 @@ namespace Airbnb.Data
             new ListingEntityTypeConfiguration().Configure(modelBuilder.Entity<Listing>());
             new LocationEntityTypeConfiguration().Configure(modelBuilder.Entity<Location>());
             new PhotoEntityTypeConfiguration().Configure(modelBuilder.Entity<Photo>());
+            new ReservationEntityTypeConfiguration().Configure(modelBuilder.Entity<Reservation>());
         }
     }
 }

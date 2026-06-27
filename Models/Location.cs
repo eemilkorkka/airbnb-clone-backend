@@ -27,7 +27,6 @@ namespace Airbnb.Models
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime? UpdatedAt { get; set; }
 
-        [JsonIgnore]
         public Listing? Listing { get; set; }
     }
 }

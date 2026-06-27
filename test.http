@@ -1,13 +1,13 @@
-﻿POST http://localhost:5104/locations
+﻿POST http://localhost:5104/reservations
 Content-Type: application/json
-Authorization: Bearer eyJhbGciOiJFUzI1NiIsImtpZCI6ImQ2NzViMDM4LTg1MGYtNGY4OS04NjIyLTY4NzE4MWIzYmUxOCIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJodHRwczovL3hxeHl1bHlubGdjZGlveGRyd2VjLnN1cGFiYXNlLmNvL2F1dGgvdjEiLCJzdWIiOiJjYWJhM2NiYS0xNjA1LTQxMGMtODU3OC0wZGMzZGUxNmEzMDEiLCJhdWQiOiJhdXRoZW50aWNhdGVkIiwiZXhwIjoxNzc4Nzk3NzYwLCJpYXQiOjE3Nzg3OTQxNjAsImVtYWlsIjoiZWVtaWwua29ya2thQGdtYWlsLmNvbSIsInBob25lIjoiIiwiYXBwX21ldGFkYXRhIjp7InByb3ZpZGVyIjoiZW1haWwiLCJwcm92aWRlcnMiOlsiZW1haWwiXX0sInVzZXJfbWV0YWRhdGEiOnsiZW1haWwiOiJlZW1pbC5rb3Jra2FAZ21haWwuY29tIiwiZW1haWxfdmVyaWZpZWQiOnRydWUsImhhc19vbmJvYXJkZWQiOnRydWUsInBob25lX3ZlcmlmaWVkIjpmYWxzZSwic3ViIjoiY2FiYTNjYmEtMTYwNS00MTBjLTg1NzgtMGRjM2RlMTZhMzAxIn0sInJvbGUiOiJhdXRoZW50aWNhdGVkIiwiYWFsIjoiYWFsMSIsImFtciI6W3sibWV0aG9kIjoib3RwIiwidGltZXN0YW1wIjoxNzc4NzUzMTQzfV0sInNlc3Npb25faWQiOiJkYmNiNzExYS02MjhhLTQ1MDUtOTU0Yy0wN2I5NGExYWJiZGYiLCJpc19hbm9ueW1vdXMiOmZhbHNlfQ.2HIB29n9Aj6_2gljyDrzNaYYzkdKoLlD7NdvAgAJ7JVOOFBrCsMMTCbqY467ZMsBMMltLuT_efwBmrNlMzP-Yw
 
 {
-    "Id": "55c3df17-8d3d-4ca4-b872-65fb6c1da180",
-    "listingId": "f7e2ba02-4a7b-40dc-802b-7a5175c3e1cb",
-    "country": "United States",
-    "address": "Riverdale Ale",
-    "city": "New York City",
-    "longitude": "60.8679",
-    "latitude": "26.7042"
+    "listingId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+    "userId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
+    "checkIn": "2026-07-12 21:00:00",
+    "checkOut": "2026-07-16 21:00:00",
+    "guests": 2,
+    "adults": 2,
+    "children": 0,
+    "infants": 0
 }

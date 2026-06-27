@@ -55,6 +55,11 @@ builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =
     options.SerializerOptions.Converters.Add(new JsonStringEnumMemberConverter());
 });
 
+builder.Services.ConfigureHttpJsonOptions(options =>
+{
+    options.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
+});
+
 builder.Services.AddProblemDetails(options =>
 {
     options.CustomizeProblemDetails = context =>
@@ -86,6 +91,7 @@ app.RegisterUserEndpoints();
 app.RegisterListingEndpoints();
 app.RegisterLocationEndpoints();
 app.RegisterPhotoEndpoints();
+app.RegisterReservationEndpoints();
 
 app.MapGet("/", () => "Hello World!");
 

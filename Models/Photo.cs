@@ -16,7 +16,6 @@ namespace Airbnb.Models
         public required string Url { get; set; }
         public bool IsCover { get; set; } 
 
-        [JsonIgnore]
         public Listing? Listing { get; set; }
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;

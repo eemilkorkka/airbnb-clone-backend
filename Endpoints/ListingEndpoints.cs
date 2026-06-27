@@ -104,26 +104,17 @@ namespace Airbnb.Endpoints
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
-            var userExists = await db.Users.AnyAsync(u => u.Id == userId);
-
-            if (!userExists)
-                return TypedResults.BadRequest();
-
             var listing = await db.Listings
                 .Where(l => l.UserId == userId)
                 .Include(l => l.Location)
                 .Include(l => l.Photos)
+                .Include(l => l.Host)
                 .OrderByDescending(l => l.CreatedAt)
-                .FirstOrDefaultAsync(); 
+                .FirstOrDefaultAsync();
 
             if (listing == null)
             {
-                var newListing = new Listing
-                {
-                    Id = Guid.NewGuid(),
-                    UserId = userId
-                };
-
+                var newListing = new Listing { UserId = userId };
                 await db.Listings.AddAsync(newListing);
                 await db.SaveChangesAsync();
 
@@ -134,18 +125,9 @@ namespace Airbnb.Endpoints
                     .FirstOrDefaultAsync(l => l.Id == newListing.Id);
 
                 return TypedResults.Created("/listings", new ListingResponseDto(createdListing!));
-
-            } 
-            else
-            {
-                var existingListing = await db.Listings
-                    .Include(l => l.Location)
-                    .Include(l => l.Photos)
-                    .Include(l => l.Host)
-                    .FirstOrDefaultAsync(l => l.Id == listing.Id);
-
-                return TypedResults.Created("/listings", new ListingResponseDto(existingListing!));
             }
+
+            return TypedResults.Created("/listings", new ListingResponseDto(listing));
         }
 
         public static async Task<List<Photo>> GetPhotosByListingId(Guid id, AppDbContext db)

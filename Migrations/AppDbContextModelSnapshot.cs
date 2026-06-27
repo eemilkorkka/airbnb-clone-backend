@@ -220,11 +220,23 @@ namespace Airbnb.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<int>("Adults")
+                        .HasColumnType("integer");
+
                     b.Property<DateTime>("CheckIn")
                         .HasColumnType("timestamp without time zone");
 
                     b.Property<DateTime>("CheckOut")
                         .HasColumnType("timestamp without time zone");
+
+                    b.Property<int>("Children")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Guests")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Infants")
+                        .HasColumnType("integer");
 
                     b.Property<Guid>("ListingId")
                         .HasColumnType("uuid");
@@ -239,7 +251,7 @@ namespace Airbnb.Migrations
 
                     b.HasIndex("ListingId");
 
-                    b.ToTable("Reservations");
+                    b.ToTable("reservations", "public");
                 });
 
             modelBuilder.Entity("Airbnb.Models.User", b =>

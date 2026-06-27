@@ -16,6 +16,7 @@ namespace Airbnb.Data
         public DbSet<Listing> Listings { get; set; }
         public DbSet<Location> Locations { get; set; }
         public DbSet<Photo> Photos { get; set; }
+        public DbSet<Reservation> Reservations { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {

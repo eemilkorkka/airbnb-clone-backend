@@ -16,7 +16,7 @@ namespace Airbnb.Models
         public PrivacyType? PrivacyType { get; set; }
 
         public Location? Location { get; set; }
-        public User? User { get; set; }
+        public User? Host { get; set; }
 
         public int? Guests { get; set; }
         public int? Beds { get; set; }
@@ -27,6 +27,8 @@ namespace Airbnb.Models
         public string? Description { get; set; }
         public decimal? priceWeekday { get; set; }
         public decimal? priceWeekend { get; set; }
+
+        public List<Reservation>? Reservations { get; set; } = new();
 
         public DateTime CreatedAt { get; set; } = DateTime.Now;
         public DateTime? UpdatedAt { get; set; }

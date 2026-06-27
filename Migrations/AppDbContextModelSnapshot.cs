@@ -214,6 +214,34 @@ namespace Airbnb.Migrations
                     b.ToTable("photos", "public");
                 });
 
+            modelBuilder.Entity("Airbnb.Models.Reservation", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime>("CheckIn")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<DateTime>("CheckOut")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid>("ListingId")
+                        .HasColumnType("uuid");
+
+                    b.Property<DateTime?>("UpdatedAt")
+                        .HasColumnType("timestamp without time zone");
+
+                    b.Property<Guid>("UserId")
+                        .HasColumnType("uuid");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ListingId");
+
+                    b.ToTable("Reservations");
+                });
+
             modelBuilder.Entity("Airbnb.Models.User", b =>
                 {
                     b.Property<Guid>("Id")
@@ -259,13 +287,13 @@ namespace Airbnb.Migrations
 
             modelBuilder.Entity("Airbnb.Models.Listing", b =>
                 {
-                    b.HasOne("Airbnb.Models.User", "User")
+                    b.HasOne("Airbnb.Models.User", "Host")
                         .WithMany("Listings")
                         .HasForeignKey("UserId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
-                    b.Navigation("User");
+                    b.Navigation("Host");
                 });
 
             modelBuilder.Entity("Airbnb.Models.Location", b =>
@@ -299,11 +327,24 @@ namespace Airbnb.Migrations
                     b.Navigation("Listing");
                 });
 
+            modelBuilder.Entity("Airbnb.Models.Reservation", b =>
+                {
+                    b.HasOne("Airbnb.Models.Listing", "Listing")
+                        .WithMany("Reservations")
+                        .HasForeignKey("ListingId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Listing");
+                });
+
             modelBuilder.Entity("Airbnb.Models.Listing", b =>
                 {
                     b.Navigation("Location");
 
                     b.Navigation("Photos");
+
+                    b.Navigation("Reservations");
                 });
 
             modelBuilder.Entity("Airbnb.Models.User", b =>

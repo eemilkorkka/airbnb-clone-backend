@@ -20,7 +20,7 @@ namespace Airbnb.Endpoints
         
         public static async Task<Results<Created<Photo>, ProblemHttpResult>> CreatePhoto(Photo photo, AppDbContext db)
         {
-            var record = await db.Photos.FirstAsync(p => p.Url == photo.Url);
+            var record = await db.Photos.FirstOrDefaultAsync(p => p.Url == photo.Url);
 
             if (record != null)
                 return TypedResults.Problem(

@@ -1,4 +1,5 @@
-﻿using Airbnb.Enums;
+﻿using Airbnb.DTOs.User;
+using Airbnb.Enums;
 using Airbnb.Models;
 
 namespace Airbnb.DTOs.Listing
@@ -12,7 +13,7 @@ namespace Airbnb.DTOs.Listing
         public PrivacyType? PrivacyType { get; set; }
 
         public Location? Location { get; set; }
-        // public User? User { get; set; }
+        public UserResponseDto? Host { get; set; }
 
         public int? Guests { get; set; }
         public int? Beds { get; set; }
@@ -34,6 +35,7 @@ namespace Airbnb.DTOs.Listing
             this.Structure = listing.Structure;
             this.PrivacyType = listing.PrivacyType;
             this.Location = listing.Location;
+            this.Host = listing.Host is null ? null : new UserResponseDto(listing.Host);
             this.Guests = listing.Guests;
             this.Beds = listing.Beds;
             this.Bathrooms = listing.Bathrooms;

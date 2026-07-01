@@ -20,9 +20,10 @@ namespace Airbnb.Endpoints
                 .RequireAuthorization();
         }
 
-        public static Task<List<Location>> GetAllLocations(AppDbContext db)
+        public static async Task<Ok<List<Location>>> GetAllLocations(AppDbContext db)
         {
-            return db.Locations.ToListAsync();
+            var locations = await db.Locations.ToListAsync();
+            return TypedResults.Ok(locations);
         }
 
         public static async Task<Results<Created<Location>, ProblemHttpResult, BadRequest>> CreateNewLocation(ClaimsPrincipal user, Location location, AppDbContext db)

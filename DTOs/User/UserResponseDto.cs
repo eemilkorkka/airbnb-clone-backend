@@ -16,15 +16,15 @@ namespace Airbnb.DTOs.User
 
         public UserResponseDto(Models.User user)
         {
-            this.Id = user.Id;
-            this.FirstName = user.FirstName;
-            this.LastName = user.LastName;
-            this.Image = user.Image;
-            this.AboutMe = user.AboutMe;
-            this.OptionalUserInfo = user.OptionalUserInfo;
-            this.DateOfBirth = user.DateOfBirth;
-            this.CreatedAt = user.CreatedAt;
-            this.UpdatedAt = user.UpdatedAt;
+            Id = user.Id;
+            FirstName = user.FirstName;
+            LastName = user.LastName;
+            Image = user.Image;
+            AboutMe = user.AboutMe;
+            OptionalUserInfo = user.OptionalUserInfo;
+            DateOfBirth = user.DateOfBirth;
+            CreatedAt = user.CreatedAt;
+            UpdatedAt = user.UpdatedAt;
         }
     }
 }

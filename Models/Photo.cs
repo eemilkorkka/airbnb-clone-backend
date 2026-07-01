@@ -14,6 +14,8 @@ namespace Airbnb.Models
 
         [Required]
         public required string Url { get; set; }
+
+        [Required]
         public bool IsCover { get; set; } 
 
         public Listing? Listing { get; set; }

@@ -24,6 +24,9 @@ namespace Airbnb.Endpoints
             listings.MapGet("{id}/photos", GetPhotosByListingId)
                 .RequireRateLimiting("fixed");
 
+            listings.MapGet("{id}/book/confirmation", GetBookingConfirmationByListingId)
+                .RequireRateLimiting("fixed");
+
             listings.MapPatch("{id}/edit", EditListing)
                 .RequireAuthorization()
                 .RequireRateLimiting("fixed");
@@ -34,7 +37,7 @@ namespace Airbnb.Endpoints
                 .RequireRateLimiting("fixed");
         }
 
-        public static async Task<List<ListingResponseDto>> GetListings(AppDbContext db)
+        public static async Task<Ok<List<ListingResponseDto>>> GetListings(AppDbContext db)
         {
             var listings = await db.Listings
                 .Include(l => l.Location)
@@ -42,7 +45,10 @@ namespace Airbnb.Endpoints
                 .Include(l => l.Host)
                 .ToListAsync();
 
-            return listings.Select(l => new ListingResponseDto(l)).ToList();
+            return TypedResults.Ok(listings
+                .Where(l => l.IsCompleted())
+                .Select(l => new ListingResponseDto(l))
+                .ToList());
         }
 
         public static async Task<Results<Ok<ListingResponseDto>, ProblemHttpResult, NotFound>> GetListingById(Guid id, AppDbContext db)
@@ -112,7 +118,7 @@ namespace Airbnb.Endpoints
                 .OrderByDescending(l => l.CreatedAt)
                 .FirstOrDefaultAsync();
 
-            if (listing == null)
+            if (listing == null || listing.IsCompleted())
             {
                 var newListing = new Listing { UserId = userId };
                 await db.Listings.AddAsync(newListing);
@@ -130,10 +136,31 @@ namespace Airbnb.Endpoints
             return TypedResults.Created("/listings", new ListingResponseDto(listing));
         }
 
-        public static async Task<List<Photo>> GetPhotosByListingId(Guid id, AppDbContext db)
+        public static async Task<Ok<List<Photo>>> GetPhotosByListingId(Guid id, AppDbContext db)
         {
             var photos = await db.Photos.Where(p => p.ListingId == id).ToListAsync();
-            return photos;
+            return TypedResults.Ok(photos);
+        }
+
+        public static async Task<Results<Ok<BookingConfirmationDto>, NotFound>> GetBookingConfirmationByListingId(Guid id, AppDbContext db)
+        {
+            var details = await db.Listings
+                .Where(l => l.Id == id)
+                .Select(l => new BookingConfirmationDto(
+                    l.PriceWeekday, 
+                    l.PriceWeekend, 
+                    l.Title, 
+                    l.Photos.FirstOrDefault(p => p.IsCover).Url, 
+                    l.Location.Country, 
+                    l.Location.City,
+                    l.Location.Address
+                ))
+                .FirstOrDefaultAsync();
+
+            if (details == null)
+                return TypedResults.NotFound();
+
+            return TypedResults.Ok(details);
         }
     }
 }

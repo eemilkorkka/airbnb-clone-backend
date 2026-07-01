@@ -44,20 +44,21 @@ builder.Services.AddRateLimiter(options =>
             partitionKey: httpContext.Connection.RemoteIpAddress?.ToString(),
             factory: _ => new FixedWindowRateLimiterOptions
             {
-                PermitLimit = 10,
+                PermitLimit = 20,
                 Window = TimeSpan.FromMinutes(1)
             }));
+
+    options.OnRejected = async (context, token) =>
+    {
+        context.HttpContext.Response.ContentType = "application/json";
+        await context.HttpContext.Response.WriteAsJsonAsync(new { Title = "Too many requests!" }, token);
+    };
 });
 
 builder.Services.Configure<Microsoft.AspNetCore.Http.Json.JsonOptions>(options =>
 {
     options.SerializerOptions.PropertyNameCaseInsensitive = true;
     options.SerializerOptions.Converters.Add(new JsonStringEnumMemberConverter());
-});
-
-builder.Services.ConfigureHttpJsonOptions(options =>
-{
-    options.SerializerOptions.ReferenceHandler = ReferenceHandler.IgnoreCycles;
 });
 
 builder.Services.AddProblemDetails(options =>
@@ -92,6 +93,7 @@ app.RegisterListingEndpoints();
 app.RegisterLocationEndpoints();
 app.RegisterPhotoEndpoints();
 app.RegisterReservationEndpoints();
+app.RegisterWishlistEndpoints();
 
 app.MapGet("/", () => "Hello World!");
 

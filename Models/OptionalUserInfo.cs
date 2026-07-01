@@ -8,7 +8,6 @@ namespace Airbnb.Models
 {
     public class OptionalUserInfo
     {
-        [Required]
         public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]

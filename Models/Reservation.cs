@@ -6,14 +6,14 @@ namespace Airbnb.Models
 {
     public class Reservation
     {
-        [Required]
-        [NonEmptyGuid]
         public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
         [NonEmptyGuid]
-        public Guid ListingId { get; set; } 
+        public Guid ListingId { get; set; }
 
+        [Required]
+        [NonEmptyGuid]
         public Guid UserId { get; set; }
 
         [Required]
@@ -35,6 +35,7 @@ namespace Airbnb.Models
         public int Infants { get; set; }
 
         public Listing? Listing { get; set; }
+        public User? User { get; set; }
 
         public DateTime CreatedAt = DateTime.Now;
         public DateTime? UpdatedAt { get; set; }

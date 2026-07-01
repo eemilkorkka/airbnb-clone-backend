@@ -16,6 +16,15 @@ namespace Airbnb.Data.Configurations
                .WithMany(l => l.Photos)          
                .HasForeignKey(p => p.ListingId) 
                .OnDelete(DeleteBehavior.Cascade);
+
+            builder.Property(p => p.Url)
+                .IsRequired();
+
+            builder.Property(p => p.ListingId)
+                .IsRequired();
+
+            builder.Property(p => p.IsCover)
+                .IsRequired();
         }
     }
 }

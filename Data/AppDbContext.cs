@@ -17,6 +17,7 @@ namespace Airbnb.Data
         public DbSet<Location> Locations { get; set; }
         public DbSet<Photo> Photos { get; set; }
         public DbSet<Reservation> Reservations { get; set; }
+        public DbSet<Wishlist> Wishlists { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -26,6 +27,7 @@ namespace Airbnb.Data
             new LocationEntityTypeConfiguration().Configure(modelBuilder.Entity<Location>());
             new PhotoEntityTypeConfiguration().Configure(modelBuilder.Entity<Photo>());
             new ReservationEntityTypeConfiguration().Configure(modelBuilder.Entity<Reservation>());
+            new WishlistEntityTypeConfiguration().Configure(modelBuilder.Entity<Wishlist>());
         }
     }
 }

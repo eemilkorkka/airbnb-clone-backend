@@ -21,9 +21,13 @@ namespace Airbnb.Endpoints
 
             reservations.MapGet("/listing/{id}", GetBookedDatesByListingId)
                 .RequireRateLimiting("fixed");
+
+            reservations.MapGet("/bookings/me", GetOwnBookings)
+                .RequireAuthorization()
+                .RequireRateLimiting("fixed");
         }
 
-        public static async Task<Results<Created<Reservation>, ProblemHttpResult>> CreateReservation(ClaimsPrincipal user, Reservation reservation, AppDbContext db)
+        public static async Task<Results<Created<ReservationResponseDto>, ProblemHttpResult>> CreateReservation(ClaimsPrincipal user, Reservation reservation, AppDbContext db)
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -40,7 +44,7 @@ namespace Airbnb.Endpoints
                     statusCode: (int)HttpStatusCode.BadRequest
                 );
 
-            var listing = await db.Listings.Where(l => l.Id == reservation.ListingId).FirstAsync();
+            var listing = await db.Listings.Where(l => l.Id == reservation.ListingId).FirstOrDefaultAsync();
 
             if (listing == null)
                 return TypedResults.Problem(
@@ -59,17 +63,28 @@ namespace Airbnb.Endpoints
             reservation.UserId = userId;
             db.Reservations.Add(reservation);
             await db.SaveChangesAsync();
-            return TypedResults.Created("/reservations", reservation);
+            return TypedResults.Created("/reservations", new ReservationResponseDto(reservation));
         }
 
-        public static Task<List<BookedDatesDto>> GetBookedDatesByListingId(Guid id, AppDbContext db)
+        public static async Task<Ok<List<BookedDatesDto>>> GetBookedDatesByListingId(Guid id, AppDbContext db)
         {
-            var bookedDates = db.Reservations
+            var bookedDates = await db.Reservations
                 .Where(r => r.ListingId == id)
                 .Select(r => new BookedDatesDto(r.CheckIn, r.CheckOut))
                 .ToListAsync();
 
-            return bookedDates;
+            return TypedResults.Ok(bookedDates);
+        }
+
+        public static async Task<Ok<List<Reservation>>> GetOwnBookings(ClaimsPrincipal user, AppDbContext db)
+        {
+            var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var bookings = await db.Reservations
+                .Where(r => r.Listing.Host.Id == userId)
+                .ToListAsync();
+
+            return TypedResults.Ok(bookings);
         }
     }
 }

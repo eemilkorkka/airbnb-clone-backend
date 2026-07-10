@@ -16,7 +16,7 @@ builder.Services.AddCors(options =>
     options.AddPolicy(name: "Nextjs",
         policy =>
         {
-            policy.WithOrigins("http://localhost:3000")
+            policy.WithOrigins("https://airbnb-clone-green-ten.vercel.app/")
             .AllowAnyHeader()
             .AllowAnyMethod();
         });

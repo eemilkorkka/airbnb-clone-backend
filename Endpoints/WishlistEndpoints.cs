@@ -13,23 +13,22 @@ namespace Airbnb.Endpoints
     {
         public static void RegisterWishlistEndpoints(this WebApplication app)
         {
-            var wishlists = app.MapGroup("/wishlists");
-
-            wishlists.MapGet("/me", GetOwnWishlists)
+            var wishlists = app.MapGroup("/wishlists")
                 .RequireAuthorization()
                 .RequireRateLimiting("fixed");
+
+            wishlists.MapGet("/me", GetOwnWishlists);
+
+            wishlists.MapGet("{id}", GetWishlistById);
 
             wishlists.MapPost("", CreateWishlist)
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .WithParameterValidation();
 
             wishlists.MapPost("{wishlistId}/listing/{listingId}", SaveToWishlist)
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .WithParameterValidation();
 
             wishlists.MapDelete("/listing/{listingId}", UnsaveFromWishlist)
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .WithParameterValidation();
         }
 
         public static async Task<Ok<List<WishlistResponseDto>>> GetOwnWishlists(ClaimsPrincipal user, AppDbContext db)
@@ -43,6 +42,24 @@ namespace Airbnb.Endpoints
                 .ToListAsync();
 
             return TypedResults.Ok(wishlists.Select(w => new WishlistResponseDto(w)).ToList());
+        }
+
+        public static async Task<Results<Ok<WishlistResponseDto>, NotFound>> GetWishlistById(ClaimsPrincipal user, Guid id, AppDbContext db)
+        {
+            var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var wishlist = await db.Wishlists
+                .Where(w => w.UserId == userId && w.Id == id)
+                .Include(w => w.Listings)
+                    .ThenInclude(l => l.Photos)
+                .Include(w => w.Listings)
+                    .ThenInclude(l => l.Location)
+                .FirstOrDefaultAsync();     
+
+            if (wishlist == null)
+                return TypedResults.NotFound();
+
+            return TypedResults.Ok(new WishlistResponseDto(wishlist));
         }
 
         public static async Task<Results<Created<WishlistResponseDto>, NotFound>> CreateWishlist(ClaimsPrincipal user, CreateWishlistDto wishlist, AppDbContext db)
@@ -70,7 +87,7 @@ namespace Airbnb.Endpoints
             return TypedResults.Created("/wishlists", new WishlistResponseDto(created));
         }
 
-        public static async Task<Results<NotFound, Created<SaveToWishlistResponseDto>>> SaveToWishlist(ClaimsPrincipal user, Guid listingId, Guid wishlistId, AppDbContext db)
+        public static async Task<Results<NotFound, Created<SaveToWishlistResponseDto>, Conflict>> SaveToWishlist(ClaimsPrincipal user, Guid listingId, Guid wishlistId, AppDbContext db)
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -84,8 +101,10 @@ namespace Airbnb.Endpoints
             if (wishlist == null)
                 return TypedResults.NotFound();
 
-            wishlist.Listings.Add(listing);
+            if (wishlist.Listings.Contains(listing))
+                return TypedResults.Conflict();
 
+            wishlist.Listings.Add(listing);
             await db.SaveChangesAsync();
 
             return TypedResults.Created($"/wishlists/listing/{listingId}",

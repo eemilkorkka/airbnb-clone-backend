@@ -14,27 +14,23 @@ namespace Airbnb.Endpoints
     {
         public static void RegisterListingEndpoints(this WebApplication app)
         {
-            var listings = app.MapGroup("/listings");
-
-            listings.MapGet("{id}", GetListingById)
+            var listings = app.MapGroup("/listings")
                 .RequireRateLimiting("fixed");
+
+            listings.MapGet("{id}", GetListingById);
 
             listings.MapGet("", GetListings);
 
-            listings.MapGet("{id}/photos", GetPhotosByListingId)
-                .RequireRateLimiting("fixed");
+            listings.MapGet("{id}/photos", GetPhotosByListingId);
 
-            listings.MapGet("{id}/book/confirmation", GetBookingConfirmationByListingId)
-                .RequireRateLimiting("fixed");
+            listings.MapGet("{id}/book/confirmation", GetBookingConfirmationByListingId);
 
             listings.MapPatch("{id}/edit", EditListing)
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .RequireAuthorization();
 
             listings.MapPost("", CreateListing)
                 .WithParameterValidation()
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .RequireAuthorization();
         }
 
         public static async Task<Ok<List<ListingResponseDto>>> GetListings(AppDbContext db)

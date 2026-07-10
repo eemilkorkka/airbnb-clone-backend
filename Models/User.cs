@@ -15,15 +15,15 @@ namespace Airbnb.Models
         [Required]
         [EmailAddress]
         [MaxLength(256)]
-        public required string Email { get; set; }
+        public string? Email { get; set; }
 
         [Required]
         [MaxLength(100)]
-        public required string FirstName { get; set; } 
+        public string? FirstName { get; set; } 
 
         [Required]
         [MaxLength(100)]
-        public required string LastName { get; set; }
+        public string? LastName { get; set; }
 
         [MaxLength(2048)]
         public string Image { get; set; } = UserConstants.DefaultPfpUrl;
@@ -36,7 +36,6 @@ namespace Airbnb.Models
         public List<Wishlist> Wishlists { get; set; } = new();
 
 
-        [Required]
         [ValidDateOfBirth]
         public DateTime DateOfBirth { get; set; }
         public DateTime CreatedAt { get; set; } = DateTime.UtcNow;

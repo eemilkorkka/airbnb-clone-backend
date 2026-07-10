@@ -1,6 +1,7 @@
 using Airbnb.Data;
 using Airbnb.Endpoints;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.Diagnostics;
 using Microsoft.AspNetCore.Http.Features;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
@@ -87,6 +88,26 @@ app.UseAuthentication();
 app.UseAuthorization();
 app.UseRateLimiter();
 app.UseStatusCodePages();
+
+app.UseExceptionHandler(appError => {
+    appError.Run(async context => {
+        context.Response.StatusCode = 500;
+        context.Response.ContentType = "application/json";
+        var contextFeature = context.Features.Get<IExceptionHandlerFeature>();
+
+        if (contextFeature is not null)
+        {
+            Console.WriteLine($"Error : {contextFeature.Error}");
+            await context.Response.WriteAsJsonAsync(new
+            {
+                StatusCode = context.Response.StatusCode,
+                Message = "Internal Server Error",
+                MoreInfo = contextFeature.Error.Message
+            });
+        }
+    });
+
+});
 
 app.RegisterUserEndpoints();
 app.RegisterListingEndpoints();

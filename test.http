@@ -1,13 +1,1 @@
-﻿POST http://localhost:5104/reservations
-Content-Type: application/json
-
-{
-    "listingId": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
-    "userId": "b2c3d4e5-f6a7-8901-bcde-f12345678901",
-    "checkIn": "2026-07-12 21:00:00",
-    "checkOut": "2026-07-16 21:00:00",
-    "guests": 2,
-    "adults": 2,
-    "children": 0,
-    "infants": 0
-}
+﻿GET http://localhost:5104/

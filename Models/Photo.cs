@@ -13,7 +13,7 @@ namespace Airbnb.Models
         public Guid ListingId { get; set; }
 
         [Required]
-        public required string Url { get; set; }
+        public string? Url { get; set; }
 
         [Required]
         public bool IsCover { get; set; } 

@@ -5,6 +5,7 @@ using Microsoft.EntityFrameworkCore;
 using System.Net;
 using System.Security.Claims;
 using Airbnb.DTOs.Reservation;
+using System.Diagnostics;
 
 namespace Airbnb.Endpoints
 {
@@ -12,22 +13,20 @@ namespace Airbnb.Endpoints
     {
         public static void RegisterReservationEndpoints(this WebApplication app)
         {
-            var reservations = app.MapGroup("/reservations");
+            var reservations = app.MapGroup("/reservations")
+                .RequireRateLimiting("fixed");
 
             reservations.MapPost("", CreateReservation)
                 .WithParameterValidation()
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .RequireAuthorization();
 
-            reservations.MapGet("/listing/{id}", GetBookedDatesByListingId)
-                .RequireRateLimiting("fixed");
+            reservations.MapGet("/listing/{id}", GetBookedDatesByListingId);
 
             reservations.MapGet("/bookings/me", GetOwnBookings)
-                .RequireAuthorization()
-                .RequireRateLimiting("fixed");
+                .RequireAuthorization();
         }
 
-        public static async Task<Results<Created<ReservationResponseDto>, ProblemHttpResult>> CreateReservation(ClaimsPrincipal user, Reservation reservation, AppDbContext db)
+        public static async Task<Results<Created<ReservationResponseDto>, ProblemHttpResult>> CreateReservation(ClaimsPrincipal user, CreateReservationDto reservation, AppDbContext db)
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -60,10 +59,21 @@ namespace Airbnb.Endpoints
                     statusCode: (int)HttpStatusCode.BadRequest
                 );
 
-            reservation.UserId = userId;
-            db.Reservations.Add(reservation);
+            var newReservation = new Reservation
+            {
+                ListingId = listing.Id,
+                UserId = userId,
+                CheckIn = reservation.CheckIn,
+                CheckOut = reservation.CheckOut,
+                Adults = reservation.Adults,
+                Children = reservation.Children,
+                Infants = reservation.Infants,
+                Guests = reservation.Guests
+            };
+
+            db.Reservations.Add(newReservation);
             await db.SaveChangesAsync();
-            return TypedResults.Created("/reservations", new ReservationResponseDto(reservation));
+            return TypedResults.Created("/reservations", new ReservationResponseDto(newReservation));
         }
 
         public static async Task<Ok<List<BookedDatesDto>>> GetBookedDatesByListingId(Guid id, AppDbContext db)

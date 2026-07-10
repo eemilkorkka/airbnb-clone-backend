@@ -36,12 +36,10 @@ namespace Airbnb.Endpoints
                 .Include(u => u.OptionalUserInfo)
                 .FirstOrDefaultAsync(u => u.Email == email);
 
-            if (user != null)
-            {
-                return TypedResults.Ok(new UserResponseDto(user));
-            }
+            if (user == null)
+                return TypedResults.NotFound();
 
-            return TypedResults.NotFound();
+            return TypedResults.Ok(new UserResponseDto(user));
         }
 
         static async Task<Created<User>> CreateUser(User user, AppDbContext db)

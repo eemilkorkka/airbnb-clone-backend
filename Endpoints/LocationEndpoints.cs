@@ -1,4 +1,5 @@
 ﻿using Airbnb.Data;
+using Airbnb.DTOs.Location;
 using Airbnb.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +12,8 @@ namespace Airbnb.Endpoints
     {
         public static void RegisterLocationEndpoints(this WebApplication app)
         {
-            var locations = app.MapGroup("/locations");
+            var locations = app.MapGroup("/locations")
+                .RequireRateLimiting("fixed");
 
             locations.MapGet("", GetAllLocations);
 
@@ -26,7 +28,7 @@ namespace Airbnb.Endpoints
             return TypedResults.Ok(locations);
         }
 
-        public static async Task<Results<Created<Location>, ProblemHttpResult, BadRequest>> CreateNewLocation(ClaimsPrincipal user, Location location, AppDbContext db)
+        public static async Task<Results<Created<LocationResponseDto>, ProblemHttpResult, BadRequest>> CreateNewLocation(ClaimsPrincipal user, Location location, AppDbContext db)
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
@@ -56,7 +58,7 @@ namespace Airbnb.Endpoints
             }
 
             await db.SaveChangesAsync();
-            return TypedResults.Created("/locations", location);
+            return TypedResults.Created("/locations", new LocationResponseDto(location));
         }
     }
 }

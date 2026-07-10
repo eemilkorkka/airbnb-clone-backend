@@ -11,7 +11,7 @@ namespace Airbnb.Models
         [NonEmptyGuid]
         public Guid UserId { get; set; }
 
-        public required string Title { get; set; }
+        public string? Title { get; set; }
         public List<Listing> Listings { get; set; } = new();
 
         public User? User { get; set; }

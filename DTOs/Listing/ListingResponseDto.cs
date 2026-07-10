@@ -42,7 +42,7 @@ namespace Airbnb.DTOs.Listing
             Beds = listing.Beds;
             Bathrooms = listing.Bathrooms;
             Amenities = listing.Amenities;
-            Photos = listing.Photos.Select(p => new PhotoResponseDto(p)).ToList();
+            Photos = listing.Photos?.Select(p => new PhotoResponseDto(p)).ToList();
             Title = listing.Title;
             Description = listing.Description;
             PriceWeekday = listing.PriceWeekday;

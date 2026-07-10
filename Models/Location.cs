@@ -13,13 +13,13 @@ namespace Airbnb.Models
         public Guid ListingId { get; set; }
 
         [Required]
-        public required string Country { get; set; }
+        public string? Country { get; set; }
 
         [Required]
-        public required string City { get; set; }
+        public string? City { get; set; }
 
         [Required]
-        public required string Address { get; set; }
+        public string? Address { get; set; }
 
         public double Longitude { get; set; }
         public double Latitude { get; set; }

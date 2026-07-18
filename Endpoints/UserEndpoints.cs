@@ -5,6 +5,7 @@ using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.AspNetCore.JsonPatch.SystemTextJson;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace Airbnb.Endpoints
 {
@@ -14,32 +15,42 @@ namespace Airbnb.Endpoints
         {
             var users = app.MapGroup("/users");
 
-            users.MapGet("{email}", GetUserByEmail);
+            users.MapGet("{id}", GetUserById);
 
             users.MapPost("/", CreateUser)
                 .WithParameterValidation()
                 .RequireAuthorization()
                 .RequireRateLimiting("fixed");
 
-            users.MapPatch("{userId}", EditUser)
+            users.MapPatch("{id}", EditUser)
                 .RequireAuthorization()
                 .RequireRateLimiting("fixed");
 
-            users.MapPatch("{userId}/optional-user-info", AddOptionalInfo)
+            users.MapPatch("{id}/optional-user-info", AddOptionalInfo)
                 .RequireAuthorization()
                 .RequireRateLimiting("fixed");
         }
 
-        static async Task<Results<Ok<UserResponseDto>, NotFound>> GetUserByEmail(string email, AppDbContext db)
+        static async Task<Results<Ok<UserResponseDto>, NotFound>> GetUserById(ClaimsPrincipal user, Guid id, AppDbContext db)
         {
-            var user = await db.Users
-                .Include(u => u.OptionalUserInfo)
-                .FirstOrDefaultAsync(u => u.Email == email);
+            var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier) ?? Guid.Empty.ToString());
 
-            if (user == null)
+            var userToFind = await db.Users
+                .Include(u => u.OptionalUserInfo)
+                .FirstOrDefaultAsync(u => u.Id == id);
+
+            if (userToFind == null)
                 return TypedResults.NotFound();
 
-            return TypedResults.Ok(new UserResponseDto(user));
+            var response = new UserResponseDto(userToFind);
+            
+            if (userToFind.Id != userId)
+            {
+                if (userToFind.OptionalUserInfo?.ShowDecadeBorn == false)
+                    response.DateOfBirth = null;
+            }
+
+            return TypedResults.Ok(response);
         }
 
         static async Task<Created<User>> CreateUser(User user, AppDbContext db)
@@ -51,9 +62,9 @@ namespace Airbnb.Endpoints
             return TypedResults.Created("/users", user);
         }
 
-        static async Task<Results<Ok<User>, ValidationProblem, NotFound>> EditUser(Guid userId, JsonPatchDocument<User> patchDoc, AppDbContext db)
+        static async Task<Results<Ok<User>, ValidationProblem, NotFound>> EditUser(Guid id, JsonPatchDocument<User> patchDoc, AppDbContext db)
         {
-            var user = await db.Users.FirstOrDefaultAsync(u => u.Id == userId);
+            var user = await db.Users.FirstOrDefaultAsync(u => u.Id == id);
 
             if (user == null)
                 return TypedResults.NotFound();
@@ -75,16 +86,16 @@ namespace Airbnb.Endpoints
             return TypedResults.Ok(user);
         }
 
-        static async Task<Results<Ok<OptionalUserInfo>, ValidationProblem, NotFound>> AddOptionalInfo(Guid userId, JsonPatchDocument<OptionalUserInfo> patchDoc, AppDbContext db)
+        static async Task<Results<Ok<OptionalUserInfo>, ValidationProblem, NotFound>> AddOptionalInfo(Guid id, JsonPatchDocument<OptionalUserInfo> patchDoc, AppDbContext db)
         {
-            var user = await db.Users.Include(u => u.OptionalUserInfo).FirstOrDefaultAsync(u => u.Id == userId);
+            var user = await db.Users.Include(u => u.OptionalUserInfo).FirstOrDefaultAsync(u => u.Id == id);
             
             if (user == null)
                 return TypedResults.NotFound();
 
             if (user.OptionalUserInfo == null)
             {
-                user.OptionalUserInfo = new OptionalUserInfo { UserId = userId };
+                user.OptionalUserInfo = new OptionalUserInfo { UserId = id };
                 db.OptionalUserInfo.Add(user.OptionalUserInfo);
             }
 

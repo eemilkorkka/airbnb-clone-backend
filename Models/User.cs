@@ -1,4 +1,5 @@
 ﻿using Airbnb.Validations;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
 namespace Airbnb.Models
@@ -8,6 +9,7 @@ namespace Airbnb.Models
         public const string DefaultPfpUrl = "https://xqxyulynlgcdioxdrwec.supabase.co/storage/v1/object/public/Airbnb/default.jpg";
     }
 
+    [Index(nameof(Email), IsUnique = true)]
     public class User
     {
         public Guid Id { get; set; } = Guid.NewGuid();

@@ -8,7 +8,7 @@ namespace Airbnb.DTOs.Wishlist
         [Required]
         public string? Title { get; set; }
 
-        [NonEmptyGuid]
+        [Required]
         public Guid ListingId { get; set; }
     }
 }

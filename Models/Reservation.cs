@@ -13,7 +13,6 @@ namespace Airbnb.Models
         public Guid ListingId { get; set; }
 
         [Required]
-        [NonEmptyGuid]
         public Guid UserId { get; set; }
 
         public DateTime CheckIn { get; set; }

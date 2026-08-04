@@ -1,9 +1,11 @@
 ﻿using Airbnb.Validations;
+using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Text.Json.Serialization;
 
 namespace Airbnb.Models
 {
+    [Index(nameof(Url), IsUnique = true)]
     public class Photo
     {
         public Guid Id { get; set; } = Guid.NewGuid();

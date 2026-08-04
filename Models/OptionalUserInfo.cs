@@ -11,6 +11,7 @@ namespace Airbnb.Models
         public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
+        [NonEmptyGuid]
         public Guid UserId { get; set; } = Guid.NewGuid();
 
         [MaxLength(40)]

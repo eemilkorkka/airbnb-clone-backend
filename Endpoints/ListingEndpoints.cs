@@ -21,6 +21,9 @@ namespace Airbnb.Endpoints
 
             listings.MapGet("", GetListings);
 
+            listings.MapGet("/me", GetOwnListings)
+                .RequireAuthorization();
+
             listings.MapGet("{id}/photos", GetPhotosByListingId);
 
             listings.MapGet("{id}/book/confirmation", GetBookingConfirmationByListingId);
@@ -45,6 +48,19 @@ namespace Airbnb.Endpoints
                 .Where(l => l.IsCompleted())
                 .Select(l => new ListingResponseDto(l))
                 .ToList());
+        }
+
+        public static async Task<Ok<List<ListingResponseDto>>> GetOwnListings(ClaimsPrincipal user, AppDbContext db)
+        {
+            var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
+
+            var listings = await db.Listings
+                .Include(l => l.Location)
+                .Include(l => l.Photos)
+                .Where(l => l.UserId == userId)
+                .ToListAsync();
+
+            return TypedResults.Ok(listings.Select(l => new ListingResponseDto(l)).ToList());
         }
 
         public static async Task<Results<Ok<ListingResponseDto>, ProblemHttpResult, NotFound>> GetListingById(Guid id, AppDbContext db)
@@ -134,7 +150,10 @@ namespace Airbnb.Endpoints
 
         public static async Task<Ok<List<Photo>>> GetPhotosByListingId(Guid id, AppDbContext db)
         {
-            var photos = await db.Photos.Where(p => p.ListingId == id).ToListAsync();
+            var photos = await db.Photos
+                .Where(p => p.ListingId == id)
+                .OrderByDescending(p => p.IsCover)
+                .ToListAsync();
             return TypedResults.Ok(photos);
         }
 

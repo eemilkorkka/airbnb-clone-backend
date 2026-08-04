@@ -6,7 +6,6 @@ namespace Airbnb.DTOs.Reservation
     public class CreateReservationDto
     {
         [Required]
-        [NonEmptyGuid]
         public Guid ListingId { get; set; }
 
         public DateTime CheckIn { get; set; }

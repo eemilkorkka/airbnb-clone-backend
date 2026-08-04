@@ -213,6 +213,9 @@ namespace Airbnb.Migrations
 
                     b.HasIndex("ListingId");
 
+                    b.HasIndex("Url")
+                        .IsUnique();
+
                     b.ToTable("photos", "public");
                 });
 
@@ -297,6 +300,9 @@ namespace Airbnb.Migrations
                         .HasColumnType("timestamp without time zone");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("Email")
+                        .IsUnique();
 
                     b.ToTable("users", "public");
                 });

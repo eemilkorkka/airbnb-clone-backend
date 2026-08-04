@@ -25,9 +25,11 @@ namespace Airbnb.Models
         public List<Photo>? Photos { get; set; } = new();
 
         [MaxLength(50)]
+        [MinLength(5)]
         public string? Title { get; set; }
 
         [MaxLength(500)]
+        [MinLength(50)]
         public string? Description { get; set; }
 
         public decimal? PriceWeekday { get; set; }

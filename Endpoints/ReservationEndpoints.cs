@@ -59,6 +59,13 @@ namespace Airbnb.Endpoints
                     statusCode: (int)HttpStatusCode.BadRequest
                 );
 
+            if (reservation.Guests > listing.Guests)
+                return TypedResults.Problem(
+                    type: "Bad Request",
+                    title: "Guest count cannot be higher than the maximum guest count for this listing.",
+                    statusCode: (int)HttpStatusCode.BadRequest
+                );
+
             var newReservation = new Reservation
             {
                 ListingId = listing.Id,

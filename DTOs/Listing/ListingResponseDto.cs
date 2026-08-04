@@ -26,8 +26,9 @@ namespace Airbnb.DTOs.Listing
         public string? Description { get; set; }
         public decimal? PriceWeekday { get; set; }
         public decimal? PriceWeekend { get; set; }
+        public bool? IsCompleted { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
+        public DateTime CreatedAt { get; set; }
         public DateTime? UpdatedAt { get; set; }
 
         public ListingResponseDto(Models.Listing listing)
@@ -42,11 +43,13 @@ namespace Airbnb.DTOs.Listing
             Beds = listing.Beds;
             Bathrooms = listing.Bathrooms;
             Amenities = listing.Amenities;
-            Photos = listing.Photos?.Select(p => new PhotoResponseDto(p)).ToList();
+            Photos = listing.Photos?.Select(p => new PhotoResponseDto(p)).OrderByDescending(p => p.IsCover).ToList();
             Title = listing.Title;
             Description = listing.Description;
             PriceWeekday = listing.PriceWeekday;
             PriceWeekend = listing.PriceWeekend;
+            IsCompleted = listing.IsCompleted();
+            CreatedAt = listing.CreatedAt;
         }
     }
 }

@@ -8,9 +8,9 @@ namespace Airbnb.DTOs.Reservation
         [Required]
         public Guid ListingId { get; set; }
 
-        public DateTime CheckIn { get; set; }
+        public string CheckIn { get; set; }
 
-        public DateTime CheckOut { get; set; }
+        public string CheckOut { get; set; }
 
         public int Guests { get; set; }
 

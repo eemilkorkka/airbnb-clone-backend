@@ -1,277 +1,277 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Airbnb.Enums
 {
     public enum Interests
     {
-        [EnumMember(Value = "Adrenaline sports")]
+        [JsonStringEnumMemberName("Adrenaline sports")]
         AdrenalineSports,
 
-        [EnumMember(Value = "American football")]
+        [JsonStringEnumMemberName("American football")]
         AmericanFootball,
 
-        [EnumMember(Value = "Animals")]
+        [JsonStringEnumMemberName("Animals")]
         Animals,
 
-        [EnumMember(Value = "Anime")]
+        [JsonStringEnumMemberName("Anime")]
         Anime,
 
-        [EnumMember(Value = "Archery")]
+        [JsonStringEnumMemberName("Archery")]
         Archery,
 
-        [EnumMember(Value = "Architecture")]
+        [JsonStringEnumMemberName("Architecture")]
         Architecture,
 
-        [EnumMember(Value = "Art")]
+        [JsonStringEnumMemberName("Art")]
         Art,
 
-        [EnumMember(Value = "Artisanal crafts")]
+        [JsonStringEnumMemberName("Artisanal crafts")]
         ArtisanalCrafts,
 
-        [EnumMember(Value = "Aviation")]
+        [JsonStringEnumMemberName("Aviation")]
         Aviation,
 
-        [EnumMember(Value = "Baseball")]
+        [JsonStringEnumMemberName("Baseball")]
         Baseball,
 
-        [EnumMember(Value = "Basketball")]
+        [JsonStringEnumMemberName("Basketball")]
         Basketball,
 
-        [EnumMember(Value = "Board games")]
+        [JsonStringEnumMemberName("Board games")]
         BoardGames,
 
-        [EnumMember(Value = "Bowling")]
+        [JsonStringEnumMemberName("Bowling")]
         Bowling,
 
-        [EnumMember(Value = "Bridge")]
+        [JsonStringEnumMemberName("Bridge")]
         Bridge,
 
-        [EnumMember(Value = "Building things")]
+        [JsonStringEnumMemberName("Building things")]
         BuildingThings,
 
-        [EnumMember(Value = "Camping")]
+        [JsonStringEnumMemberName("Camping")]
         Camping,
 
-        [EnumMember(Value = "Card games")]
+        [JsonStringEnumMemberName("Card games")]
         CardGames,
 
-        [EnumMember(Value = "Cars")]
+        [JsonStringEnumMemberName("Cars")]
         Cars,
 
-        [EnumMember(Value = "Chess")]
+        [JsonStringEnumMemberName("Chess")]
         Chess,
 
-        [EnumMember(Value = "Cocktails")]
+        [JsonStringEnumMemberName("Cocktails")]
         Cocktails,
 
-        [EnumMember(Value = "Coffee")]
+        [JsonStringEnumMemberName("Coffee")]
         Coffee,
 
-        [EnumMember(Value = "Comedy")]
+        [JsonStringEnumMemberName("Comedy")]
         Comedy,
 
-        [EnumMember(Value = "Content creation")]
+        [JsonStringEnumMemberName("Content creation")]
         ContentCreation,
 
-        [EnumMember(Value = "Cooking")]
+        [JsonStringEnumMemberName("Cooking")]
         Cooking,
 
-        [EnumMember(Value = "Crafting")]
+        [JsonStringEnumMemberName("Crafting")]
         Crafting,
 
-        [EnumMember(Value = "Cricket")]
+        [JsonStringEnumMemberName("Cricket")]
         Cricket,
 
-        [EnumMember(Value = "Cycling")]
+        [JsonStringEnumMemberName("Cycling")]
         Cycling,
 
-        [EnumMember(Value = "Design")]
+        [JsonStringEnumMemberName("Design")]
         Design,
 
-        [EnumMember(Value = "Diving")]
+        [JsonStringEnumMemberName("Diving")]
         Diving,
 
-        [EnumMember(Value = "Equestrian sports")]
+        [JsonStringEnumMemberName("Equestrian sports")]
         EquestrianSports,
 
-        [EnumMember(Value = "Fashion")]
+        [JsonStringEnumMemberName("Fashion")]
         Fashion,
 
-        [EnumMember(Value = "Field hockey")]
+        [JsonStringEnumMemberName("Field hockey")]
         FieldHockey,
 
-        [EnumMember(Value = "Figure skating")]
+        [JsonStringEnumMemberName("Figure skating")]
         FigureSkating,
 
-        [EnumMember(Value = "Fishing")]
+        [JsonStringEnumMemberName("Fishing")]
         Fishing,
 
-        [EnumMember(Value = "Fitness")]
+        [JsonStringEnumMemberName("Fitness")]
         Fitness,
 
-        [EnumMember(Value = "Food scenes")]
+        [JsonStringEnumMemberName("Food scenes")]
         FoodScenes,
 
-        [EnumMember(Value = "Gardening")]
+        [JsonStringEnumMemberName("Gardening")]
         Gardening,
 
-        [EnumMember(Value = "Golf")]
+        [JsonStringEnumMemberName("Golf")]
         Golf,
 
-        [EnumMember(Value = "Hair")]
+        [JsonStringEnumMemberName("Hair")]
         Hair,
 
-        [EnumMember(Value = "History")]
+        [JsonStringEnumMemberName("History")]
         History,
 
-        [EnumMember(Value = "Hockey")]
+        [JsonStringEnumMemberName("Hockey")]
         Hockey,
 
-        [EnumMember(Value = "Home improvement")]
+        [JsonStringEnumMemberName("Home improvement")]
         HomeImprovement,
 
-        [EnumMember(Value = "Horse racing")]
+        [JsonStringEnumMemberName("Horse racing")]
         HorseRacing,
 
-        [EnumMember(Value = "Kayaking")]
+        [JsonStringEnumMemberName("Kayaking")]
         Kayaking,
 
-        [EnumMember(Value = "Live music")]
+        [JsonStringEnumMemberName("Live music")]
         LiveMusic,
 
-        [EnumMember(Value = "Live sports")]
+        [JsonStringEnumMemberName("Live sports")]
         LiveSports,
 
-        [EnumMember(Value = "Local culture")]
+        [JsonStringEnumMemberName("Local culture")]
         LocalCulture,
 
-        [EnumMember(Value = "Makeup")]
+        [JsonStringEnumMemberName("Makeup")]
         Makeup,
 
-        [EnumMember(Value = "Motor sports")]
+        [JsonStringEnumMemberName("Motor sports")]
         MotorSports,
 
-        [EnumMember(Value = "Movies")]
+        [JsonStringEnumMemberName("Movies")]
         Movies,
 
-        [EnumMember(Value = "Museums")]
+        [JsonStringEnumMemberName("Museums")]
         Museums,
 
-        [EnumMember(Value = "Netball")]
+        [JsonStringEnumMemberName("Netball")]
         Netball,
 
-        [EnumMember(Value = "Nightlife")]
+        [JsonStringEnumMemberName("Nightlife")]
         Nightlife,
 
-        [EnumMember(Value = "Outdoors")]
+        [JsonStringEnumMemberName("Outdoors")]
         Outdoors,
 
-        [EnumMember(Value = "Photography")]
+        [JsonStringEnumMemberName("Photography")]
         Photography,
 
-        [EnumMember(Value = "Plants")]
+        [JsonStringEnumMemberName("Plants")]
         Plants,
 
-        [EnumMember(Value = "Playing music")]
+        [JsonStringEnumMemberName("Playing music")]
         PlayingMusic,
 
-        [EnumMember(Value = "Podcasts")]
+        [JsonStringEnumMemberName("Podcasts")]
         Podcasts,
 
-        [EnumMember(Value = "Poker")]
+        [JsonStringEnumMemberName("Poker")]
         Poker,
 
-        [EnumMember(Value = "Puzzles")]
+        [JsonStringEnumMemberName("Puzzles")]
         Puzzles,
 
-        [EnumMember(Value = "Reading")]
+        [JsonStringEnumMemberName("Reading")]
         Reading,
 
-        [EnumMember(Value = "Rugby")]
+        [JsonStringEnumMemberName("Rugby")]
         Rugby,
 
-        [EnumMember(Value = "Running")]
+        [JsonStringEnumMemberName("Running")]
         Running,
 
-        [EnumMember(Value = "Sailing")]
+        [JsonStringEnumMemberName("Sailing")]
         Sailing,
 
-        [EnumMember(Value = "Self-care")]
+        [JsonStringEnumMemberName("Self-care")]
         SelfCare,
 
-        [EnumMember(Value = "Shopping")]
+        [JsonStringEnumMemberName("Shopping")]
         Shopping,
 
-        [EnumMember(Value = "Singing")]
+        [JsonStringEnumMemberName("Singing")]
         Singing,
 
-        [EnumMember(Value = "Skiing")]
+        [JsonStringEnumMemberName("Skiing")]
         Skiing,
 
-        [EnumMember(Value = "Snorkeling")]
+        [JsonStringEnumMemberName("Snorkeling")]
         Snorkeling,
 
-        [EnumMember(Value = "Snowboarding")]
+        [JsonStringEnumMemberName("Snowboarding")]
         Snowboarding,
 
-        [EnumMember(Value = "Soccer")]
+        [JsonStringEnumMemberName("Soccer")]
         Soccer,
 
-        [EnumMember(Value = "Social activism")]
+        [JsonStringEnumMemberName("Social activism")]
         SocialActivism,
 
-        [EnumMember(Value = "Spa")]
+        [JsonStringEnumMemberName("Spa")]
         Spa,
 
-        [EnumMember(Value = "Surfing")]
+        [JsonStringEnumMemberName("Surfing")]
         Surfing,
 
-        [EnumMember(Value = "Sustainability")]
+        [JsonStringEnumMemberName("Sustainability")]
         Sustainability,
 
-        [EnumMember(Value = "Swimming")]
+        [JsonStringEnumMemberName("Swimming")]
         Swimming,
 
-        [EnumMember(Value = "Table tennis")]
+        [JsonStringEnumMemberName("Table tennis")]
         TableTennis,
 
-        [EnumMember(Value = "Technology")]
+        [JsonStringEnumMemberName("Technology")]
         Technology,
 
-        [EnumMember(Value = "Tennis")]
+        [JsonStringEnumMemberName("Tennis")]
         Tennis,
 
-        [EnumMember(Value = "Theater")]
+        [JsonStringEnumMemberName("Theater")]
         Theater,
 
-        [EnumMember(Value = "Track & field")]
+        [JsonStringEnumMemberName("Track & field")]
         TrackAndField,
 
-        [EnumMember(Value = "Travel")]
+        [JsonStringEnumMemberName("Travel")]
         Travel,
 
-        [EnumMember(Value = "TV")]
+        [JsonStringEnumMemberName("TV")]
         TV,
 
-        [EnumMember(Value = "Video games")]
+        [JsonStringEnumMemberName("Video games")]
         VideoGames,
 
-        [EnumMember(Value = "Volleyball")]
+        [JsonStringEnumMemberName("Volleyball")]
         Volleyball,
 
-        [EnumMember(Value = "Walking")]
+        [JsonStringEnumMemberName("Walking")]
         Walking,
 
-        [EnumMember(Value = "Weight lifting")]
+        [JsonStringEnumMemberName("Weight lifting")]
         WeightLifting,
 
-        [EnumMember(Value = "Wine")]
+        [JsonStringEnumMemberName("Wine")]
         Wine,
 
-        [EnumMember(Value = "Writing")]
+        [JsonStringEnumMemberName("Writing")]
         Writing,
 
-        [EnumMember(Value = "Yoga")]
+        [JsonStringEnumMemberName("Yoga")]
         Yoga,
     }
 }

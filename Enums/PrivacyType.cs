@@ -1,16 +1,16 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Airbnb.Enums
 {
     public enum PrivacyType
     {
-        [EnumMember(Value = "An entire place")]
+        [JsonStringEnumMemberName("An entire place")]
         AnEntirePlace,
 
-        [EnumMember(Value = "A room")]
+        [JsonStringEnumMemberName("A room")]
         Room,
 
-        [EnumMember(Value = "A shared room in a hostel")]
+        [JsonStringEnumMemberName("A shared room in a hostel")]
         SharedRoomInAHostel
     }
 }

@@ -4,7 +4,6 @@ using Airbnb.DTOs.Wishlist;
 using Airbnb.Models;
 using Microsoft.AspNetCore.Http.HttpResults;
 using Microsoft.EntityFrameworkCore;
-using System.Diagnostics;
 using System.Security.Claims;
 
 namespace Airbnb.Endpoints

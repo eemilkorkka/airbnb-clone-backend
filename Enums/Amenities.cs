@@ -1,43 +1,43 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Airbnb.Enums
 {
     public enum Amenities
     {
-        [EnumMember(Value = "Wifi")]
+        [JsonStringEnumMemberName("Wifi")]
         Wifi,
 
-        [EnumMember(Value = "TV")]
+        [JsonStringEnumMemberName("TV")]
         TV,
 
-        [EnumMember(Value = "Kitchen")]
+        [JsonStringEnumMemberName("Kitchen")]
         Kitchen,
 
-        [EnumMember(Value = "Washer")]
+        [JsonStringEnumMemberName("Washer")]
         Washer,
 
-        [EnumMember(Value = "Free parking on premises")]
+        [JsonStringEnumMemberName("Free parking on premises")]
         FreeParkingOnPremises,
 
-        [EnumMember(Value = "Paid parking on premises")]
+        [JsonStringEnumMemberName("Paid parking on premises")]
         PaidParkingOnPremises,
 
-        [EnumMember(Value = "Air conditioning")]
+        [JsonStringEnumMemberName("Air conditioning")]
         AirConditioning,
 
-        [EnumMember(Value = "Dedicated workspace")]
+        [JsonStringEnumMemberName("Dedicated workspace")]
         DedicatedWorkspace,
 
-        [EnumMember(Value = "Smoke alarm")]
+        [JsonStringEnumMemberName("Smoke alarm")]
         SmokeAlarm,
 
-        [EnumMember(Value = "First aid kit")]
+        [JsonStringEnumMemberName("First aid kit")]
         FirstAidKit,
 
-        [EnumMember(Value = "Fire extinguisher")]
+        [JsonStringEnumMemberName("Fire extinguisher")]
         FireExtinguisher,
 
-        [EnumMember(Value = "Carbon monoxide alarm")]
+        [JsonStringEnumMemberName("Carbon monoxide alarm")]
         CarbonMonoxideAlarm
     }
 }

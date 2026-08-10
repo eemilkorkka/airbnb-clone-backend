@@ -12,12 +12,16 @@ namespace Airbnb.Models
         [NonEmptyGuid]
         public Guid UserId { get; set; }
 
+        [EnumDataType(typeof(Structure))]
         public Structure? Structure { get; set; }
+
+        [EnumDataType(typeof(PrivacyType))]
         public PrivacyType? PrivacyType { get; set; }
 
         public Location? Location { get; set; }
-        public User Host { get; set; }
+        public User? Host { get; set; }
 
+        [Range(1, 16)]
         public int? Guests { get; set; }
         public int? Beds { get; set; }
         public int? Bathrooms { get; set; }
@@ -49,8 +53,8 @@ namespace Airbnb.Models
                 && Guests != null
                 && Beds != null
                 && Bathrooms != null
-                && Amenities.Count > 0
-                && Photos.Count > 0
+                && Amenities?.Count > 0
+                && Photos?.Count > 0
                 && !string.IsNullOrEmpty(Title)
                 && !string.IsNullOrEmpty(Description)
                 && PriceWeekday != null

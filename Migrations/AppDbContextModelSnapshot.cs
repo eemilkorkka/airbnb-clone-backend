@@ -228,11 +228,11 @@ namespace Airbnb.Migrations
                     b.Property<int>("Adults")
                         .HasColumnType("integer");
 
-                    b.Property<DateTime>("CheckIn")
-                        .HasColumnType("timestamp without time zone");
+                    b.Property<DateOnly>("CheckIn")
+                        .HasColumnType("date");
 
-                    b.Property<DateTime>("CheckOut")
-                        .HasColumnType("timestamp without time zone");
+                    b.Property<DateOnly>("CheckOut")
+                        .HasColumnType("date");
 
                     b.Property<int>("Children")
                         .HasColumnType("integer");

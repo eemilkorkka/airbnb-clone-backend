@@ -7,6 +7,7 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Security.Claims;
+using System.Diagnostics;
 
 namespace Airbnb.Endpoints
 {
@@ -95,7 +96,16 @@ namespace Airbnb.Endpoints
             if (listing == null)
                 return TypedResults.NotFound();
 
-            patchDoc.ApplyTo(listing);
+            var patchErrors = new List<JsonPatchError>();
+            patchDoc.ApplyTo(listing, patchErrors.Add);
+
+            if (patchErrors.Count > 0)
+            {
+                var errors = patchErrors
+                    .GroupBy(e => e.AffectedObject?.GetType().Name ?? "")
+                    .ToDictionary(g => g.Key, g => g.Select(e => e.ErrorMessage).ToArray());
+                return TypedResults.ValidationProblem(errors);
+            }
 
             var validationResults = new List<ValidationResult>();
 

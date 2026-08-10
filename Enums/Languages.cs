@@ -1,238 +1,238 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Airbnb.Enums
 {
     public enum Languages
     {
-        [EnumMember(Value = "English")]
+        [JsonStringEnumMemberName("English")]
         English,
 
-        [EnumMember(Value = "Afrikaans")]
+        [JsonStringEnumMemberName("Afrikaans")]
         Afrikaans,
 
-        [EnumMember(Value = "Albanian")]
+        [JsonStringEnumMemberName("Albanian")]
         Albanian,
 
-        [EnumMember(Value = "American Sign Language")]
+        [JsonStringEnumMemberName("American Sign Language")]
         AmericanSignLanguage,
 
-        [EnumMember(Value = "Arabic")]
+        [JsonStringEnumMemberName("Arabic")]
         Arabic,
 
-        [EnumMember(Value = "Armenian")]
+        [JsonStringEnumMemberName("Armenian")]
         Armenian,
 
-        [EnumMember(Value = "Azerbaijani")]
+        [JsonStringEnumMemberName("Azerbaijani")]
         Azerbaijani,
 
-        [EnumMember(Value = "Basque")]
+        [JsonStringEnumMemberName("Basque")]
         Basque,
 
-        [EnumMember(Value = "Belarusian")]
+        [JsonStringEnumMemberName("Belarusian")]
         Belarusian,
 
-        [EnumMember(Value = "Bengali")]
+        [JsonStringEnumMemberName("Bengali")]
         Bengali,
 
-        [EnumMember(Value = "Bosnian")]
+        [JsonStringEnumMemberName("Bosnian")]
         Bosnian,
 
-        [EnumMember(Value = "Brazilian Sign Language")]
+        [JsonStringEnumMemberName("Brazilian Sign Language")]
         BrazilianSignLanguage,
 
-        [EnumMember(Value = "British Sign Language")]
+        [JsonStringEnumMemberName("British Sign Language")]
         BritishSignLanguage,
 
-        [EnumMember(Value = "Bulgarian")]
+        [JsonStringEnumMemberName("Bulgarian")]
         Bulgarian,
 
-        [EnumMember(Value = "Burmese")]
+        [JsonStringEnumMemberName("Burmese")]
         Burmese,
 
-        [EnumMember(Value = "Catalan")]
+        [JsonStringEnumMemberName("Catalan")]
         Catalan,
 
-        [EnumMember(Value = "Chinese")]
+        [JsonStringEnumMemberName("Chinese")]
         Chinese,
 
-        [EnumMember(Value = "Chinese Sign Language")]
+        [JsonStringEnumMemberName("Chinese Sign Language")]
         ChineseSignLanguage,
 
-        [EnumMember(Value = "Croatian")]
+        [JsonStringEnumMemberName("Croatian")]
         Croatian,
 
-        [EnumMember(Value = "Czech")]
+        [JsonStringEnumMemberName("Czech")]
         Czech,
 
-        [EnumMember(Value = "Danish")]
+        [JsonStringEnumMemberName("Danish")]
         Danish,
 
-        [EnumMember(Value = "Dutch")]
+        [JsonStringEnumMemberName("Dutch")]
         Dutch,
 
-        [EnumMember(Value = "Estonian")]
+        [JsonStringEnumMemberName("Estonian")]
         Estonian,
 
-        [EnumMember(Value = "Filipino")]
+        [JsonStringEnumMemberName("Filipino")]
         Filipino,
 
-        [EnumMember(Value = "Finnish")]
+        [JsonStringEnumMemberName("Finnish")]
         Finnish,
 
-        [EnumMember(Value = "French")]
+        [JsonStringEnumMemberName("French")]
         French,
 
-        [EnumMember(Value = "French Sign Language")]
+        [JsonStringEnumMemberName("French Sign Language")]
         FrenchSignLanguage,
 
-        [EnumMember(Value = "Galician")]
+        [JsonStringEnumMemberName("Galician")]
         Galician,
 
-        [EnumMember(Value = "Georgian")]
+        [JsonStringEnumMemberName("Georgian")]
         Georgian,
 
-        [EnumMember(Value = "German")]
+        [JsonStringEnumMemberName("German")]
         German,
 
-        [EnumMember(Value = "Greek")]
+        [JsonStringEnumMemberName("Greek")]
         Greek,
 
-        [EnumMember(Value = "Guiarati")]
+        [JsonStringEnumMemberName("Guiarati")]
         Guiarati,
 
-        [EnumMember(Value = "Haitian Creole")]
+        [JsonStringEnumMemberName("Haitian Creole")]
         HaitianCreole,
 
-        [EnumMember(Value = "Hebrew")]
+        [JsonStringEnumMemberName("Hebrew")]
         Hebrew,
 
-        [EnumMember(Value = "Hindi")]
+        [JsonStringEnumMemberName("Hindi")]
         Hindi,
 
-        [EnumMember(Value = "Hungarian")]
+        [JsonStringEnumMemberName("Hungarian")]
         Hungarian,
 
-        [EnumMember(Value = "Icelandic")]
+        [JsonStringEnumMemberName("Icelandic")]
         Icelandic,
 
-        [EnumMember(Value = "Indonesian")]
+        [JsonStringEnumMemberName("Indonesian")]
         Indonesian,
 
-        [EnumMember(Value = "Irish")]
+        [JsonStringEnumMemberName("Irish")]
         Irish,
 
-        [EnumMember(Value = "Italian")]
+        [JsonStringEnumMemberName("Italian")]
         Italian,
 
-        [EnumMember(Value = "Japanese")]
+        [JsonStringEnumMemberName("Japanese")]
         Japanese,
 
-        [EnumMember(Value = "Kannada")]
+        [JsonStringEnumMemberName("Kannada")]
         Kannada,
 
-        [EnumMember(Value = "Khmer")]
+        [JsonStringEnumMemberName("Khmer")]
         Khmer,
 
-        [EnumMember(Value = "Korean")]
+        [JsonStringEnumMemberName("Korean")]
         Korean,
 
-        [EnumMember(Value = "Kyrgyz")]
+        [JsonStringEnumMemberName("Kyrgyz")]
         Kyrgyz,
 
-        [EnumMember(Value = "Lao")]
+        [JsonStringEnumMemberName("Lao")]
         Lao,
 
-        [EnumMember(Value = "Latvian")]
+        [JsonStringEnumMemberName("Latvian")]
         Latvian,
 
-        [EnumMember(Value = "Lithuanian")]
+        [JsonStringEnumMemberName("Lithuanian")]
         Lithuanian,
 
-        [EnumMember(Value = "Macedonian")]
+        [JsonStringEnumMemberName("Macedonian")]
         Macedonian,
 
-        [EnumMember(Value = "Malay")]
+        [JsonStringEnumMemberName("Malay")]
         Malay,
 
-        [EnumMember(Value = "Maltese")]
+        [JsonStringEnumMemberName("Maltese")]
         Maltese,
 
-        [EnumMember(Value = "Marathi")]
+        [JsonStringEnumMemberName("Marathi")]
         Marathi,
 
-        [EnumMember(Value = "Norwegian")]
+        [JsonStringEnumMemberName("Norwegian")]
         Norwegian,
 
-        [EnumMember(Value = "Persian")]
+        [JsonStringEnumMemberName("Persian")]
         Persian,
 
-        [EnumMember(Value = "Polish")]
+        [JsonStringEnumMemberName("Polish")]
         Polish,
 
-        [EnumMember(Value = "Portuguese")]
+        [JsonStringEnumMemberName("Portuguese")]
         Portuguese,
 
-        [EnumMember(Value = "Punjabi")]
+        [JsonStringEnumMemberName("Punjabi")]
         Punjabi,
 
-        [EnumMember(Value = "Romanian")]
+        [JsonStringEnumMemberName("Romanian")]
         Romanian,
 
-        [EnumMember(Value = "Russian")]
+        [JsonStringEnumMemberName("Russian")]
         Russian,
 
-        [EnumMember(Value = "Serbian")]
+        [JsonStringEnumMemberName("Serbian")]
         Serbian,
 
-        [EnumMember(Value = "Sign Language")]
+        [JsonStringEnumMemberName("Sign Language")]
         SignLanguage,
 
-        [EnumMember(Value = "Slovakian")]
+        [JsonStringEnumMemberName("Slovakian")]
         Slovakian,
 
-        [EnumMember(Value = "Slovenian")]
+        [JsonStringEnumMemberName("Slovenian")]
         Slovenian,
 
-        [EnumMember(Value = "Spanish")]
+        [JsonStringEnumMemberName("Spanish")]
         Spanish,
 
-        [EnumMember(Value = "Spanish Sign Language")]
+        [JsonStringEnumMemberName("Spanish Sign Language")]
         SpanishSignLanguage,
 
-        [EnumMember(Value = "Swahili")]
+        [JsonStringEnumMemberName("Swahili")]
         Swahili,
 
-        [EnumMember(Value = "Swedish")]
+        [JsonStringEnumMemberName("Swedish")]
         Swedish,
 
-        [EnumMember(Value = "Tagalog")]
+        [JsonStringEnumMemberName("Tagalog")]
         Tagalog,
 
-        [EnumMember(Value = "Tamil")]
+        [JsonStringEnumMemberName("Tamil")]
         Tamil,
 
-        [EnumMember(Value = "Telugu")]
+        [JsonStringEnumMemberName("Telugu")]
         Telugu,
 
-        [EnumMember(Value = "Thai")]
+        [JsonStringEnumMemberName("Thai")]
         Thai,
 
-        [EnumMember(Value = "Turkish")]
+        [JsonStringEnumMemberName("Turkish")]
         Turkish,
 
-        [EnumMember(Value = "Ukrainian")]
+        [JsonStringEnumMemberName("Ukrainian")]
         Ukrainian,
 
-        [EnumMember(Value = "Urdu")]
+        [JsonStringEnumMemberName("Urdu")]
         Urdu,
 
-        [EnumMember(Value = "Vietnamese")]
+        [JsonStringEnumMemberName("Vietnamese")]
         Vietnamese,
 
-        [EnumMember(Value = "Xhosa")]
+        [JsonStringEnumMemberName("Xhosa")]
         Xhosa,
 
-        [EnumMember(Value = "Zulu")]
+        [JsonStringEnumMemberName("Zulu")]
         Zulu,
     }
 }

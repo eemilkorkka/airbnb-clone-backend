@@ -1,43 +1,43 @@
-﻿using System.Runtime.Serialization;
+﻿using System.Text.Json.Serialization;
 
 namespace Airbnb.Enums
 {
     public enum Structure
     {
-        [EnumMember(Value = "House")]
+        [JsonStringEnumMemberName("House")]
         House,
 
-        [EnumMember(Value = "Apartment")]
+        [JsonStringEnumMemberName("Apartment")]
         Apartment,
 
-        [EnumMember(Value = "Barn")]
+        [JsonStringEnumMemberName("Barn")]
         Barn,
 
-        [EnumMember(Value = "Bed & breakfast")]
+        [JsonStringEnumMemberName("Bed & breakfast")]
         BedAndBreakfast,
 
-        [EnumMember(Value = "Boat")]
+        [JsonStringEnumMemberName("Boat")]
         Boat,
 
-        [EnumMember(Value = "Cabin")]
+        [JsonStringEnumMemberName("Cabin")]
         Cabin,
 
-        [EnumMember(Value = "Castle")]
+        [JsonStringEnumMemberName("Castle")]
         Castle,
 
-        [EnumMember(Value = "Camper/RV")]
+        [JsonStringEnumMemberName("Camper/RV")]
         CamperOrRV,
 
-        [EnumMember(Value = "Hotel")]
+        [JsonStringEnumMemberName("Hotel")]
         Hotel,
 
-        [EnumMember(Value = "Farm")]
+        [JsonStringEnumMemberName("Farm")]
         Farm,
 
-        [EnumMember(Value = "Tent")]
+        [JsonStringEnumMemberName("Tent")]
         Tent,
 
-        [EnumMember(Value = "Windmill")]
+        [JsonStringEnumMemberName("Windmill")]
         Windmill
     }
 }

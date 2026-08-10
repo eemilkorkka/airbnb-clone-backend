@@ -30,10 +30,13 @@ namespace Airbnb.Endpoints
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier)!);
 
+            DateOnly checkInParsed = DateOnly.Parse(reservation.CheckIn);
+            DateOnly checkOutParsed = DateOnly.Parse(reservation.CheckOut);
+
             var existingReservation = await db.Reservations
                 .Where(r => r.ListingId == reservation.ListingId
-                    && r.CheckIn < reservation.CheckOut
-                    && r.CheckOut > reservation.CheckIn)
+                    && r.CheckIn < checkOutParsed
+                    && r.CheckOut > checkInParsed)
                 .FirstOrDefaultAsync();
 
             if (existingReservation != null)
@@ -52,14 +55,14 @@ namespace Airbnb.Endpoints
                     statusCode: (int)HttpStatusCode.NotFound
                 );
 
-            if (reservation.CheckIn >= reservation.CheckOut)
+            if (checkInParsed >= checkOutParsed)
                 return TypedResults.Problem(
                     type: "Bad Request",
                     title: "Check-out date must be after check-in date.",
                     statusCode: (int)HttpStatusCode.BadRequest
                 );
 
-            if (reservation.Guests > listing.Guests)
+            if (reservation.Adults + reservation.Children > listing.Guests)
                 return TypedResults.Problem(
                     type: "Bad Request",
                     title: "Guest count cannot be higher than the maximum guest count for this listing.",
@@ -70,8 +73,8 @@ namespace Airbnb.Endpoints
             {
                 ListingId = listing.Id,
                 UserId = userId,
-                CheckIn = reservation.CheckIn,
-                CheckOut = reservation.CheckOut,
+                CheckIn = checkInParsed,
+                CheckOut = checkOutParsed,
                 Adults = reservation.Adults,
                 Children = reservation.Children,
                 Infants = reservation.Infants,

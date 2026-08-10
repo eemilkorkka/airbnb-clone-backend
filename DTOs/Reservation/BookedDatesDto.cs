@@ -1,4 +1,4 @@
 ﻿namespace Airbnb.DTOs.Reservation
 {
-    public record BookedDatesDto(DateTime CheckIn, DateTime CheckOut);
+    public record BookedDatesDto(DateOnly CheckIn, DateOnly CheckOut);
 }

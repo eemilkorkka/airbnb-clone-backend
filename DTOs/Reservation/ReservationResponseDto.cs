@@ -15,6 +15,8 @@ namespace Airbnb.DTOs.Reservation
         public int Children { get; set; }
         public int Infants { get; set; }
 
+        public DateTime CreatedAt { get; set; }
+
         public ReservationResponseDto(Models.Reservation reservation)
         {
             Id = reservation.Id;
@@ -26,6 +28,7 @@ namespace Airbnb.DTOs.Reservation
             Adults = reservation.Adults;
             Children = reservation.Children;
             Infants = reservation.Infants;
+            CreatedAt = reservation.CreatedAt;
         }
     }
 }

@@ -1,10 +1,12 @@
 ﻿using Airbnb.Enums;
 using Airbnb.Validations;
 using System.ComponentModel.DataAnnotations;
+using Airbnb.Interfaces;
 
 namespace Airbnb.Models
 {
-    public class Listing
+
+    public class Listing : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -23,8 +25,13 @@ namespace Airbnb.Models
 
         [Range(1, 16)]
         public int? Guests { get; set; }
+
+        [Range(0, 50)]
         public int? Beds { get; set; }
+
+        [Range(0, 50)]
         public int? Bathrooms { get; set; }
+
         public List<Amenities>? Amenities { get; set; } = new();
         public List<Photo>? Photos { get; set; } = new();
 
@@ -42,8 +49,8 @@ namespace Airbnb.Models
         public List<Reservation>? Reservations { get; set; } = new();
         public List<Wishlist> Wishlists { get; set; } = new();
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
         
         public bool IsCompleted()
         {

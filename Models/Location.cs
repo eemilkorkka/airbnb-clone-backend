@@ -1,10 +1,10 @@
-﻿using Airbnb.Validations;
+﻿using Airbnb.Interfaces;
+using Airbnb.Validations;
 using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
 
 namespace Airbnb.Models
 {
-    public class Location
+    public class Location : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -24,8 +24,8 @@ namespace Airbnb.Models
         public double Longitude { get; set; }
         public double Latitude { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public Listing? Listing { get; set; }
     }

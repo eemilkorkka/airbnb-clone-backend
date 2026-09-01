@@ -29,7 +29,7 @@ namespace Airbnb.DTOs.Listing
         public bool? IsCompleted { get; set; }
 
         public DateTime CreatedAt { get; set; }
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public ListingResponseDto(Models.Listing listing)
         {
@@ -50,6 +50,7 @@ namespace Airbnb.DTOs.Listing
             PriceWeekend = listing.PriceWeekend;
             IsCompleted = listing.IsCompleted();
             CreatedAt = listing.CreatedAt;
+            UpdatedAt = listing.UpdatedAt;
         }
     }
 }

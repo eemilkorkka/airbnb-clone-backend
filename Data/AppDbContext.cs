@@ -1,4 +1,5 @@
 ﻿using Airbnb.Data.Configurations;
+using Airbnb.Interfaces;
 using Airbnb.Models;
 using Microsoft.EntityFrameworkCore;
 
@@ -28,6 +29,38 @@ namespace Airbnb.Data
             new PhotoEntityTypeConfiguration().Configure(modelBuilder.Entity<Photo>());
             new ReservationEntityTypeConfiguration().Configure(modelBuilder.Entity<Reservation>());
             new WishlistEntityTypeConfiguration().Configure(modelBuilder.Entity<Wishlist>());
+        }
+
+        public override int SaveChanges()
+        {
+            ApplyAuditInfo();
+            return base.SaveChanges();
+        }
+
+        public override async Task<int> SaveChangesAsync(CancellationToken cancellationToken = default)
+        {
+            ApplyAuditInfo();
+            return await base.SaveChangesAsync(cancellationToken);
+        }
+
+        private void ApplyAuditInfo()
+        {
+            var entries = ChangeTracker.Entries<IAuditable>();
+
+            foreach (var entry in entries)
+            {
+                switch (entry.State)
+                {
+                    case EntityState.Added:
+                        entry.Entity.CreatedAt = DateTime.UtcNow;
+                        entry.Entity.UpdatedAt = DateTime.UtcNow;
+                        break;
+                    case EntityState.Modified:
+                        entry.Entity.UpdatedAt = DateTime.UtcNow;
+                        entry.Property(nameof(IAuditable.CreatedAt)).IsModified = false;
+                        break;
+                }
+            }
         }
     }
 }

@@ -15,7 +15,7 @@ namespace Airbnb.Endpoints
         {
             var users = app.MapGroup("/users");
 
-            users.MapGet("{id}", GetUserById);
+            users.MapGet("{identifier}", GetUser);
 
             users.MapPost("/", CreateUser)
                 .WithParameterValidation()
@@ -31,13 +31,14 @@ namespace Airbnb.Endpoints
                 .RequireRateLimiting("fixed");
         }
 
-        static async Task<Results<Ok<UserResponseDto>, NotFound>> GetUserById(ClaimsPrincipal user, Guid id, AppDbContext db)
+        static async Task<Results<Ok<UserResponseDto>, NotFound>> GetUser(ClaimsPrincipal user, string identifier, AppDbContext db)
         {
             var userId = Guid.Parse(user.FindFirstValue(ClaimTypes.NameIdentifier) ?? Guid.Empty.ToString());
+            bool isEmail = identifier.Contains("@");
 
             var userToFind = await db.Users
                 .Include(u => u.OptionalUserInfo)
-                .FirstOrDefaultAsync(u => u.Id == id);
+                .FirstOrDefaultAsync(u => isEmail ? u.Email == identifier : u.Id == Guid.Parse(identifier));
 
             if (userToFind == null)
                 return TypedResults.NotFound();
@@ -46,7 +47,7 @@ namespace Airbnb.Endpoints
             
             if (userToFind.Id != userId)
             {
-                if (userToFind.OptionalUserInfo?.ShowDecadeBorn == false)
+                if (userToFind.OptionalUserInfo == null || userToFind.OptionalUserInfo.ShowDecadeBorn == false)
                     response.DateOfBirth = null;
             }
 

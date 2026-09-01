@@ -1,4 +1,5 @@
-﻿using Airbnb.Validations;
+﻿using Airbnb.Interfaces;
+using Airbnb.Validations;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 
@@ -10,7 +11,7 @@ namespace Airbnb.Models
     }
 
     [Index(nameof(Email), IsUnique = true)]
-    public class User
+    public class User : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -40,7 +41,7 @@ namespace Airbnb.Models
 
         [ValidDateOfBirth]
         public DateTime DateOfBirth { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }

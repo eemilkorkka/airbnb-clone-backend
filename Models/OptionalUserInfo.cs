@@ -1,12 +1,11 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
-using System.Runtime.Serialization;
+﻿using System.ComponentModel.DataAnnotations;
 using Airbnb.Enums;
+using Airbnb.Interfaces;
 using Airbnb.Validations;
 
 namespace Airbnb.Models
 {
-    public class OptionalUserInfo
+    public class OptionalUserInfo : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -53,5 +52,8 @@ namespace Airbnb.Models
 
         [MaxLength(40)]
         public string? Location { get; set; }
+
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }

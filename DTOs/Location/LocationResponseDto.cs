@@ -9,6 +9,9 @@
         public string Address { get; set; }
         public double Longitude { get; set; }
         public double Latitude { get; set; }
+        
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public LocationResponseDto(Models.Location location)
         {
@@ -19,6 +22,8 @@
             Address = location.Address;
             Longitude = location.Longitude;
             Latitude = location.Latitude;
+            CreatedAt = location.CreatedAt;
+            UpdatedAt = location.UpdatedAt;
         }
     }
 }

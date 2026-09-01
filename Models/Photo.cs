@@ -1,12 +1,12 @@
-﻿using Airbnb.Validations;
+﻿using Airbnb.Interfaces;
+using Airbnb.Validations;
 using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
-using System.Text.Json.Serialization;
 
 namespace Airbnb.Models
 {
     [Index(nameof(Url), IsUnique = true)]
-    public class Photo
+    public class Photo : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -22,7 +22,7 @@ namespace Airbnb.Models
 
         public Listing? Listing { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.Now;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }

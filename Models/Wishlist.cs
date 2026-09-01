@@ -1,9 +1,10 @@
-﻿using Airbnb.Validations;
+﻿using Airbnb.Interfaces;
+using Airbnb.Validations;
 using System.ComponentModel.DataAnnotations;
 
 namespace Airbnb.Models
 {
-    public class Wishlist
+    public class Wishlist : IAuditable
     {
         public Guid Id { get; set; } = Guid.NewGuid();
 
@@ -16,7 +17,7 @@ namespace Airbnb.Models
 
         public User? User { get; set; }
 
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
     }
 }

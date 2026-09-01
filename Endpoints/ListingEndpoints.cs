@@ -7,7 +7,6 @@ using Microsoft.EntityFrameworkCore;
 using System.ComponentModel.DataAnnotations;
 using System.Net;
 using System.Security.Claims;
-using System.Diagnostics;
 
 namespace Airbnb.Endpoints
 {
@@ -19,6 +18,8 @@ namespace Airbnb.Endpoints
                 .RequireRateLimiting("fixed");
 
             listings.MapGet("{id}", GetListingById);
+
+            listings.MapDelete("{id}", DeleteListingById);
 
             listings.MapGet("", GetListings);
 
@@ -37,8 +38,11 @@ namespace Airbnb.Endpoints
                 .RequireAuthorization();
         }
 
-        public static async Task<Ok<List<ListingResponseDto>>> GetListings(AppDbContext db)
-        {
+        public static async Task<Ok<List<ListingResponseDto>>> GetListings(
+            AppDbContext db, 
+            DateOnly? checkIn, 
+            DateOnly? checkOut
+        ){
             var listings = await db.Listings
                 .Include(l => l.Location)
                 .Include(l => l.Photos)
@@ -186,6 +190,18 @@ namespace Airbnb.Endpoints
                 return TypedResults.NotFound();
 
             return TypedResults.Ok(details);
+        }
+
+        public static async Task<Results<NotFound, NoContent>> DeleteListingById(Guid id, AppDbContext db)
+        {
+            var listing = await db.Listings.FirstOrDefaultAsync(l => l.Id == id);
+
+            if (listing == null)
+                return TypedResults.NotFound();
+
+            db.Remove(listing);
+            await db.SaveChangesAsync();
+            return TypedResults.NoContent();
         }
     }
 }

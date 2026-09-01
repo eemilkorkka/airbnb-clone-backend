@@ -10,9 +10,10 @@ namespace Airbnb.DTOs.User
         public string Image { get; set; } = UserConstants.DefaultPfpUrl;
         public string? AboutMe { get; set; }
         public OptionalUserInfo? OptionalUserInfo { get; set; }
+
         public DateTime? DateOfBirth { get; set; }
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        public DateTime? UpdatedAt { get; set; }
+        public DateTime CreatedAt { get; set; }
+        public DateTime UpdatedAt { get; set; }
 
         public UserResponseDto(Models.User user)
         {
